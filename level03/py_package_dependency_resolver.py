@@ -1,35 +1,18 @@
 def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
-    remaining: dict[str, int] = {}
-    for package, dependencies in packages.items():
-        counter = 0
-        seen: list[str] = []
-        for dependency in dependencies:
-            if dependency in packages and dependency not in seen:
-                counter += 1
-                seen.append(dependency)
-        remaining[package] = counter
+    deps = {p: {d for d in ds if d in packages} for p, ds in packages.items()}
     result: list[str] = []
-    while len(result) < len(packages):
-        wave: list[str] = []
-        for package, counter in remaining.items():
-            if counter == 0:
-                wave.append(package)
+    while deps:
+        wave = [p for p, ds in deps.items() if not ds]
         if not wave:
             return []
-        for i in range(len(wave)):
-            smallest = i
-            for j in range(i + 1, len(wave)):
-                if wave[j] < wave[smallest]:
-                    smallest = j
-            wave[i], wave[smallest] = wave[smallest], wave[i]
-        for package in wave:
-            result.append(package)
-            remaining[package] = -1
-            for other, dependencies in packages.items():
-                if package in dependencies:
-                    remaining[other] -= 1
+        while wave:
+            smallest = min(wave)
+            wave.remove(smallest)
+            result.append(smallest)
+            del deps[smallest]
+            for ds in deps.values():
+                ds.discard(smallest)
     return result
-
 
 if __name__ == "__main__":
     print(package_dependency_resolver({
