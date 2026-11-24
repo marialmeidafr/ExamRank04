@@ -2,15 +2,21 @@ def list_intersection_finder(lists: list[list[int]]) -> list[int]:
     if not lists or any(not lst for lst in lists):
         return []
     first_list: list[int] = lists[0]
-    equal_list: set = set(first_list)
+    unique_list: set = set(first_list)
     final_list: list[int] = []
-    for value in equal_list:
+    for value in unique_list:
         counter: int = 0
         for lst in lists:
             if value in lst:
                 counter += 1
         if counter == len(lists):
             final_list.append(value)
+    for _ in range(len(final_list)):
+        for i in range(len(final_list) - 1):
+            if final_list[i] > final_list[i + 1]:
+                tmp = final_list[i]
+                final_list[i] = final_list[i + 1]
+                final_list[i + 1] = tmp
     return final_list
 
 
