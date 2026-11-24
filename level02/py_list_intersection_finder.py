@@ -28,7 +28,7 @@ def l():
     final: list[int] = list(commom)
     for _ in range(len(final):
         for i in range(len(final) - 1): 
-            if final[i] > final{i + 1]:
+            if final[i] > final[i + 1]:
                 tmp = final[i]
                 final[i] = final[i + 1]
                 final[i + 1] = tmp
