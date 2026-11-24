@@ -1,14 +1,16 @@
 def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
-    final_list: list[int] = []
-    for list in lists:
-        final_list.extend(list)
-    for _ in range(len(final_list)):
-        for i in range(len(final_list) - 1):
-            if final_list[i] > final_list[i + 1]:
-                temp = final_list[i]
-                final_list[i] = final_list[i + 1]
-                final_list[i + 1] = temp
-    return final_list
+    if not lists:
+        return []
+    final_list: list[int] = []
+    for item in lists:
+        final_list.extend(item)
+    for _ in range(len(final_list)):
+        for i in range(len(final_list) - 1):
+            if final_list[i] > final_list[i + 1]:
+                tmp = final_list[i]
+                final_list[i] = final_list[i + 1]
+                final_list[i + 1] = tmp
+    return final_list
 
 
 if __name__ == "__main__":
