@@ -19,6 +19,20 @@ def list_intersection_finder(lists: list[list[int]]) -> list[int]:
                 final_list[i + 1] = tmp
     return final_list
 
+def l():
+    if not lists:
+        return []
+    commom: set = set(lists[0])
+    for lst in lists[1:]:
+        commom &= set(lst)
+    final: list[int] = list(commom)
+    for _ in range(len(final):
+            for i in range(len(final) - 1):
+                tmp = final[i]
+                final[i] = final[i + 1]
+                final[i + 1] = tmp
+    return final
+
 
 if __name__ == "__main__":
     print(list_intersection_finder([[1, 2, 3], [2, 3, 4], [2, 3, 5]]))
