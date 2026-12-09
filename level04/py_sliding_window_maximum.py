@@ -2,15 +2,15 @@ def sliding_window_maximum(nums: list[int], k: int) -> list[int]:
     if not nums or k > len(nums) or k <= 0:
         return []
     result: list[int] = []
-    deque: list[int] = []
+    line: list[int] = []
     for i in range(len(nums)):
-        while deque and deque[0] <= i - k:
-            deque.pop(0)
-        while deque and nums[deque[-1]] <= nums[i]:
-            deque.pop()
-        deque.append(i)
+        while line in line[0] <= i - k:
+            line.pop(0)
+        while line and nums[line[-1]] <= nums[i]:
+            line.pop()
+        line.append(i)
         if i >= k - 1:
-            result.append(nums[deque[0]])
+            result.append(nums[line[0]])
     return result
 
 
