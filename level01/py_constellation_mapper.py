@@ -1,9 +1,9 @@
 def constellation_mapper(stars: list[tuple[int, int]], size: int) -> list[str]:
     constelations: set = set(stars)
     star_list: list[str] = []
-    for y in range(size):
+    for x in range(size):
         row: str = ""
-        for x in range(size):
+        for y in range(size):
             if (x, y) in constelations:
                 row += "*"
             else:
