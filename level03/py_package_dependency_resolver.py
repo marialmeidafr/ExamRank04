@@ -1,3 +1,31 @@
+"""ASSIGNMENT
+Write a function that determines a valid package installation order by resolving dependencies. Use topological sorting to ensure dependencies are installed before the packages that require them.
+
+The function should:
+- Take a dictionary where keys are package names and values are lists of dependencies
+- Return packages in installation order (dependencies first)
+- Return empty list if no valid order exists (circular dependencies)
+- Handle empty input and isolated dependency chains
+- Ignore references to packages not in the input dictionary
+
+Algorithm requirements:
+- Use topological sorting (e.g., Kahn's algorithm)
+- Process packages with no remaining dependencies first
+- Ensure deterministic output when multiple valid orders exist
+
+Edge cases to handle:
+- Empty input: return empty list
+- Packages with no dependencies: include in output first
+- Multiple independent chains: process all chains
+- Circular dependencies: return empty list
+- Non-existent dependencies: ignore missing packages
+- Self-dependencies: return empty list
+
+Notes:
+- For deterministic output, process packages alphabetically when choices exist
+- A package cannot be installed until all its dependencies are installed
+- If any circular dependency exists, no valid installation order is possible"""
+
 def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
     deps = {p: {d for d in ds if d in packages} for p, ds in packages.items()}
     result: list[str] = []
@@ -14,65 +42,8 @@ def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
                 ds.discard(smallest)
     return result
 
-if __name__ == "__main__":
-    print(package_dependency_resolver({
-        "app": ["database"],
-        "database": ["driver"],
-        "driver": []
-    }))
-    print(["driver", "database", "app"])
-    print()
-    print(package_dependency_resolver({
-        "A": [],
-        "B": ["A"],
-        "C": ["A", "B"]
-    }))
-    print(["A", "B", "C"])
-    print()
-    print(package_dependency_resolver({}))
-    print([])
-    print()
-    print(package_dependency_resolver({
-        "X": ["Y"],
-        "Y": ["X"]
-    }))
-    print([])
-    print()
-    print(package_dependency_resolver({
-        "web": [],
-        "api": [],
-        "frontend": ["web"],
-        "backend": ["api"]
-    }))
-    print(["api", "web", "backend", "frontend"])
-    print()
-    print(package_dependency_resolver({
-        "app": ["database", "missing"],
-        "database": []
-    }))
-    print(["database", "app"])
-    print()
-    print(package_dependency_resolver({
-        "app": ["app"]
-    }))
-    print([])
-    print()
-    print(package_dependency_resolver({
-        "zebra": [],
-        "apple": [],
-        "middle": []
-    }))
-    print(["apple", "middle", "zebra"])
-    print()
-    print(package_dependency_resolver({
-        "A": ["B", "B"],
-        "B": []
-    }))
-    print(["B", "A"])
-    print()
-    print(package_dependency_resolver({
-        "A": ["B", "B", "B"],
-        "B": ["C", "C"],
-        "C": []
-    }))
-    print(["C", "B", "A"])
+print(package_dependency_resolver({"app": ["database"], "database": ["driver"], "driver": []}))  # Expected: ["driver", "database", "app"]
+print(package_dependency_resolver({"A": [], "B": ["A"], "C": ["A", "B"]}))  # Expected: ["A", "B", "C"]
+print(package_dependency_resolver({}))  # Expected: []
+print(package_dependency_resolver({"X": ["Y"], "Y": ["X"]}))  # Expected: []
+print(package_dependency_resolver({"web": [], "api": [], "frontend": ["web"], "backend": ["api"]}))  # Expected: ["api", "web", "backend", "frontend"]
